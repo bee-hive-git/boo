@@ -6,11 +6,12 @@ import SectionFive from "@/components/sections/SectionFive";
 import SectionSix from "@/components/sections/SectionSix";
 import SectionSeven from "@/components/sections/SectionSeven";
 
-
+import Canvas3D from "@/components/3d/canvas";
 
 export default function Home() {
   return (
     <main className="bg-[#020617] text-white">
+      <Canvas3D />
       <Hero />
       <SectionTwo />
       <SectionThree />

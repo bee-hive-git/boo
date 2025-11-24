@@ -1,9 +1,28 @@
 // components/sections/SectionFive.tsx
 "use client";
+import { useEffect, useRef } from "react";
+import { setupSectionFiveScrollFade } from "../animationTitles";
 
 export default function SectionFive() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const { cleanup } = setupSectionFiveScrollFade(el, {
+      start: "top center",
+      end: "bottom center",
+      scrub: 0.2,
+      markers: false,
+      fromOpacity: 0,
+      midOpacity: 1,
+      toOpacity: 0,
+      inDuration: 0.6,
+      outDuration: 0.6,
+    });
+    return () => { if (cleanup) cleanup(); };
+  }, []);
   return (
-    <section className="relative min-h-screen bg-[#020617] text-white overflow-hidden">
+    <section ref={sectionRef} style={{ opacity: 0 }} className="cam-section relative min-h-screen text-white overflow-hidden z-10">
       <div className="mx-auto flex min-h-screen max-w-6xl items-center px-6 md:px-10 lg:px-16">
         {/* CONTEÚDO À ESQUERDA */}
         <div className="flex-1 max-w-2xl">
