@@ -2,11 +2,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Lenis from "lenis";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function ScrollIndicator() {
   const [progress, setProgress] = useState(0); // 0 a 1
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 0.1,
+      easing: (t: number) => t, // linear, mantemos controle pelo scrub numérico
+      smoothWheel: true,
+      wheelMultiplier: 0.5,
+    });
+
+    let rafId: number;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      ScrollTrigger.update();
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    lenis.on("scroll", () => {
+      // mantém ScrollTrigger sincronizado em mudanças discretas
+      ScrollTrigger.update();
+    });
+
     const handleScroll = () => {
       const doc = document.documentElement;
       const scrollTop = doc.scrollTop;
@@ -25,6 +50,8 @@ export default function ScrollIndicator() {
     window.addEventListener("resize", handleScroll);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      lenis.destroy();
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
     };

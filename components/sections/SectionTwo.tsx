@@ -1,10 +1,31 @@
 // components/sections/SectionTwo.tsx
 "use client";
+import { useEffect, useRef } from "react";
+import { setupSectionTwoScrollFade } from "../animationTitles";
 
 export default function SectionTwo() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const { cleanup } = setupSectionTwoScrollFade(el, {
+      start: "top+=50% center",
+      end: "bottom+=30% center",
+      scrub: 0.2,
+      markers: false,
+      pin: false,
+      fromOpacity: 0,
+      midOpacity: 1,
+      toOpacity: 0,
+      inDuration: 0.6,
+      outDuration: 0.6,
+
+    });
+    return () => { if (cleanup) cleanup(); };
+  }, []);
   return (
-    <section className="relative min-h-screen bg-[#020617] text-white overflow-hidden">
-      <div className="mx-auto flex min-h-screen max-w-6xl items-center px-6 md:px-10 lg:px-16">
+    <section ref={sectionRef} style={{ opacity: 0 }} className="cam-section relative min-h-screen text-white overflow-hidden z-10">
+      <div className="sticky mx-auto flex min-h-screen max-w-6xl items-center px-6 md:px-10 lg:px-16">
         {/* COLUNA VAZIA (onde um dia entra a animação, à esquerda) */}
         <div className="hidden flex-1 md:block" />
 
