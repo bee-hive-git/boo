@@ -101,6 +101,32 @@ export const defaultModelScrollPoints: Step[] = [
   { pos: [4.9, 16.3, -12], rot: [THREE.MathUtils.degToRad(7), THREE.MathUtils.degToRad(-11), 0], duration: 1 },
 ]
 
+/* ============================
+   Pontos de CÂMERA para MOBILE
+   ============================ */
+export const mobileCameraScrollPoints: Step[] = [
+  { pos: [50, -0.6, -32], rot: [0, 0, 0], duration: 1 }, //1
+  { pos: [40.0, -0.6, -17], rot: [0, 0, 0], duration: 1 }, //2
+  { pos: [21.5, -0.6, -4.6], rot: [0, 0, 0], duration: 1 }, // 3
+  { pos: [21.5, -0.6, -4.6], rot: [0, 0, 0], duration: 1 }, // 4
+  { pos: [21.5, -0.6, -4.6], rot: [0, 0, 0], duration: 1 }, // 5
+  { pos: [-3.9, -0.6, 10.9], rot: [0, 0, 0], duration: 1 }, // 6
+  { pos: [-50, -0.6, 50], rot: [0, 0, 0], duration: 1 }, // 7
+]
+
+/* ============================
+   Pontos de MODELO para MOBILE
+   ============================ */
+export const mobileModelScrollPoints: Step[] = [
+  { pos: [-25, -22, -3.6], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //1
+  { pos: [-10, -22, -3.6], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //2
+  { pos: [-3.2, -22, -5.6], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //3
+  { pos: [21.6, -22, -21], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //4
+  { pos: [47.2, -22, -40], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //5
+  { pos: [47, -22, -40], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //6
+  { pos: [25.9, -22, -19], rot: [0, THREE.MathUtils.degToRad(-56), 0], duration: 1 }, //7
+]
+
 /* =================================================
    attachScrollCameraToSections
    anima por seção (camera) com ScrollTrigger

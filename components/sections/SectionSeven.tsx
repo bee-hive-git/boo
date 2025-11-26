@@ -9,13 +9,14 @@ export default function SectionSeven() {
     const el = sectionRef.current;
     if (!el) return;
     const { cleanup } = setupSectionSevenScrollFade(el, {
-      start: "top center",
+      start: "top+=50% center",
       end: "bottom center",
       scrub: 0.2,
       markers: false,
+      pin: true,
       fromOpacity: 0,
       midOpacity: 1,
-      toOpacity: 0,
+      toOpacity: 1,
       inDuration: 0.6,
       outDuration: 0.6,
     });
@@ -30,22 +31,22 @@ export default function SectionSeven() {
 
         {/* conteúdo à direita, um pouco mais pra baixo */}
         <div className="flex-1 max-w-2xl mt-20 md:mt-28 lg:mt-32">
-          <h2 className="mb-2 text-6xl md:text-7xl font-semibold tracking-tight">
+          <h2 className="mb-2 text-6xl md:text-7xl font-semibold tracking-tight [text-shadow:0_6px_18px_rgba(0,0,0,0.35)]">
             boofeed
           </h2>
 
-          <p className="mb-4 text-xs md:text-sm text-slate-300">
+          <p className="mb-4 text-xs md:text-sm text-slate-300 [text-shadow:0_4px_12px_rgba(0,0,0,0.3)]">
             (Treinamento de IA)
           </p>
 
-          <p className="mb-4 text-base md:text-lg leading-relaxed text-slate-100">
+          <p className="mb-4 text-base md:text-lg leading-relaxed text-slate-100 [text-shadow:0_4px_12px_rgba(0,0,0,0.25)]">
             a boofeed é uma solução de coleta, curadoria e estruturação de dados
             para o treinamento de modelos de IA, machine learning e LLMs. Ele
             coleta dados multimodais (texto, imagem, áudio e vídeo), garante
             diversidade, precisão e conformidade, e entrega datasets prontos para uso.
           </p>
 
-          <p className="mb-8 text-sm md:text-base leading-relaxed text-slate-300">
+          <p className="mb-8 text-sm md:text-base leading-relaxed text-slate-300 [text-shadow:0_4px_12px_rgba(0,0,0,0.25)]">
             boofeed da boo: coleta e curadoria de dados para treinamento de IA e
             LLMs. Datasets de qualidade para machine learning e inteligência artificial.
           </p>

@@ -10,10 +10,10 @@ export default function SectionTwo() {
     if (!el) return;
     const { cleanup } = setupSectionTwoScrollFade(el, {
       start: "top+=50% center",
-      end: "bottom+=30% center",
+      end: "bottom center",
       scrub: 0.2,
       markers: false,
-      pin: false,
+      pin: true,
       fromOpacity: 0,
       midOpacity: 1,
       toOpacity: 0,

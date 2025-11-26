@@ -24,6 +24,7 @@ export function setupFadeInOutSection(
     end?: string;
     scrub?: boolean | number;
     markers?: boolean;
+    pin?: boolean;
     fromOpacity?: number;
     toOpacity?: number;
     entranceDuration?: number;
@@ -67,7 +68,7 @@ export function setupFadeInOutSection(
 
 export function buildFadeOutTimeline(
   target: Element | string,
-  opts?: { start?: string; end?: string; scrub?: boolean | number; markers?: boolean; toOpacity?: number; duration?: number; ease?: string; onUpdate?: () => void }
+  opts?: { start?: string; end?: string; scrub?: boolean | number; markers?: boolean; pin?: boolean; pinSpacing?: boolean; toOpacity?: number; duration?: number; ease?: string; onUpdate?: () => void }
 ) {
   const el = typeof target === "string" ? document.querySelector(target) : target;
   if (!el) return { tl: gsap.timeline(), cleanup: () => {} };
@@ -92,6 +93,8 @@ export function buildFadeOutTimeline(
     end,
     scrub,
     markers,
+    pin: opts?.pin ?? false,
+    pinSpacing: typeof opts?.pinSpacing !== 'undefined' ? opts!.pinSpacing! : true,
     invalidateOnRefresh: true,
     onUpdate,
   });

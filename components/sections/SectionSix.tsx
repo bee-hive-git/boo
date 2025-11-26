@@ -9,10 +9,11 @@ export default function SectionSix() {
     const el = sectionRef.current;
     if (!el) return;
     const { cleanup } = setupSectionSixScrollFade(el, {
-      start: "top center",
+      start: "top+=50% center",
       end: "bottom center",
       scrub: 0.2,
       markers: false,
+      pin: true,
       fromOpacity: 0,
       midOpacity: 1,
       toOpacity: 0,

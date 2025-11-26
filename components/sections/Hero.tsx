@@ -26,6 +26,7 @@ export default function Hero() {
       end: "bottom center",
       scrub: 0.4,        // número para suavizar o scrub
       markers: false,     // DEBUG: mostra onde começa/termina. trocar para false depois
+      pin: true,
       duration: 0.6,
       ease: "none",      // normalmente 'none' ok pois scrub mapeia progress, mas pode usar 'power2.out'
     });
