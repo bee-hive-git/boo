@@ -367,7 +367,7 @@ export function buildContinuousCameraTimelineAlignedToSections(
         start: () => ScrollTrigger.maxScroll(window) * f[i],
         end: () => ScrollTrigger.maxScroll(window) * f[i + 1],
         scrub: false,
-        markers: true,
+        markers: false,
         id: `Cam ${i + 1}→${i + 2}`,
       })
       segmentMarkers.push(mk)
@@ -468,7 +468,7 @@ export function buildContinuousObjectTimelineAlignedToSections(
         start: () => ScrollTrigger.maxScroll(window) * f[i],
         end: () => ScrollTrigger.maxScroll(window) * f[i + 1],
         scrub: false,
-        markers: true,
+        markers: false,
         id: `Obj ${i + 1}→${i + 2}`,
       })
       segmentMarkers.push(mk)
