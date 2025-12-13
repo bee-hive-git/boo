@@ -1,11 +1,22 @@
 "use client"
 import { useGLTF, useAnimations } from "@react-three/drei"
 import { useControls } from "leva"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useMemo } from "react"
 import * as THREE from "three"
+import { defaultModelScrollPoints, mobileModelScrollPoints } from './animation'
+
+useGLTF.preload("/models/boo-mobile-v2.glb")
+useGLTF.preload("/models/BOO_0024.glb")
 
 export default function Scene3D({ envIntensity = 0.65 }) {
-  const glb = useGLTF("/models/BOO_0024.glb")
+  const modelPath = useMemo(() => {
+    if (typeof window !== "undefined") {
+      const isMobile = window.matchMedia("(max-width: 768px)").matches
+      return isMobile ? "/models/boo-mobile-v2.glb" : "/models/BOO_0024.glb"
+    }
+    return "/models/BOO_0024.glb"
+  }, [])
+  const glb = useGLTF(modelPath)
   const modelRef = useRef()
 
   const { animations } = glb
@@ -27,13 +38,15 @@ export default function Scene3D({ envIntensity = 0.65 }) {
     })
   }, [glb, envIntensity])
 
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches
+  const initialModel = isMobile ? mobileModelScrollPoints[0] : defaultModelScrollPoints[0]
   const { x, y, z, rxDeg, ryDeg, rzDeg, s } = useControls("Modelo", {
-    x: { value: 11.1, min: -50, max: 50, step: 0.1 },
-    y: { value: -26, min: -50, max: 50, step: 0.1 },
-    z: { value: 0.8, min: -50, max: 50, step: 0.1 },
-    rxDeg: { value: 0, min: -180, max: 180, step: 1 },
-    ryDeg: { value: -74, min: -180, max: 180, step: 1 },
-    rzDeg: { value: 0, min: -180, max: 180, step: 1 },
+    x: { value: initialModel.pos[0], min: -200, max: 200, step: 0.1 },
+    y: { value: initialModel.pos[1], min: -200, max: 200, step: 0.1 },
+    z: { value: initialModel.pos[2], min: -200, max: 200, step: 0.1 },
+    rxDeg: { value: (initialModel.rot?.[0] ?? 0) * 180 / Math.PI, min: -180, max: 180, step: 1 },
+    ryDeg: { value: (initialModel.rot?.[1] ?? 0) * 180 / Math.PI, min: -180, max: 180, step: 1 },
+    rzDeg: { value: (initialModel.rot?.[2] ?? 0) * 180 / Math.PI, min: -180, max: 180, step: 1 },
     s: { value: 2.34, min: 0.01, max: 10, step: 0.01 },
   })
   const rx = THREE.MathUtils.degToRad(rxDeg)
@@ -56,10 +69,7 @@ export default function Scene3D({ envIntensity = 0.65 }) {
     if (!action) return
     action.reset()
     action.setLoop(THREE.LoopRepeat, Infinity)
-    action.clampWhenFinished = false
-    action.enabled = true
     action.play()
-    action.timeScale = 1
     return () => {
       action.stop()
       if (mixer) mixer.stopAllAction()

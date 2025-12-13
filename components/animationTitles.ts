@@ -24,6 +24,7 @@ export function setupFadeInOutSection(
     end?: string;
     scrub?: boolean | number;
     markers?: boolean;
+    pin?: boolean;
     fromOpacity?: number;
     toOpacity?: number;
     entranceDuration?: number;
@@ -67,7 +68,7 @@ export function setupFadeInOutSection(
 
 export function buildFadeOutTimeline(
   target: Element | string,
-  opts?: { start?: string; end?: string; scrub?: boolean | number; markers?: boolean; toOpacity?: number; duration?: number; ease?: string; onUpdate?: () => void }
+  opts?: { start?: string; end?: string; scrub?: boolean | number; markers?: boolean; pin?: boolean; pinSpacing?: boolean; toOpacity?: number; duration?: number; ease?: string; onUpdate?: () => void }
 ) {
   const el = typeof target === "string" ? document.querySelector(target) : target;
   if (!el) return { tl: gsap.timeline(), cleanup: () => {} };
@@ -92,6 +93,8 @@ export function buildFadeOutTimeline(
     end,
     scrub,
     markers,
+    pin: opts?.pin ?? false,
+    pinSpacing: typeof opts?.pinSpacing !== 'undefined' ? opts!.pinSpacing! : true,
     invalidateOnRefresh: true,
     onUpdate,
   });
@@ -333,6 +336,41 @@ export function setupSectionSixScrollFade(
 }
 
 export function setupSectionSevenScrollFade(
+  target: Element | string,
+  opts?: {
+    start?: string;
+    end?: string;
+    scrub?: boolean | number;
+    markers?: boolean;
+    pin?: boolean;
+    fromOpacity?: number;
+    midOpacity?: number;
+    toOpacity?: number;
+    inDuration?: number;
+    outDuration?: number;
+    inEase?: string;
+    outEase?: string;
+    onUpdate?: () => void;
+  }
+) {
+  return buildFadeInOutScrollTimeline(target, {
+    start: opts?.start ?? 'top center',
+    end: opts?.end ?? 'bottom center',
+    scrub: opts?.scrub ?? 0.2,
+    markers: opts?.markers ?? false,
+    pin: opts?.pin ?? false,
+    fromOpacity: typeof opts?.fromOpacity !== 'undefined' ? opts!.fromOpacity! : 0,
+    midOpacity: typeof opts?.midOpacity !== 'undefined' ? opts!.midOpacity! : 1,
+    toOpacity: typeof opts?.toOpacity !== 'undefined' ? opts!.toOpacity! : 0,
+    inDuration: typeof opts?.inDuration !== 'undefined' ? opts!.inDuration! : 0.6,
+    outDuration: typeof opts?.outDuration !== 'undefined' ? opts!.outDuration! : 0.6,
+    inEase: opts?.inEase ?? 'power2.out',
+    outEase: opts?.outEase ?? 'none',
+    onUpdate: opts?.onUpdate,
+  })
+}
+
+export function setupSectionBlogScrollFade(
   target: Element | string,
   opts?: {
     start?: string;
